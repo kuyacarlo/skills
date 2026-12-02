@@ -1,10 +1,9 @@
 # Karlo harness context
 
-Use the repository's own instructions first. For personal defaults, read only the relevant files under `$AGENT_CONFIG_HOME` (default `~/.config/karlo`).
+Use the repository's own instructions first. For personal defaults, read `~/.config/karlo/AGENTS.md` (or `$AGENT_CONFIG_HOME/AGENTS.md`) and `~/.config/karlo/INDEX.md`, then load only the routed files needed for the task.
 
-- Read `CONTEXT.md` for identity and defaults.
-- Read `AGENTS.md` for interaction and delivery preferences.
-- Read `STACK.md`, `DECISIONS.md`, `INVENTORY.md`, `DESIGN.md`, or `OPERATIONS.md` only when the task needs them.
+- Read `AGENTS.md` first for base rules, precedence, and `git profile use` discipline.
+- Use `INDEX.md` as the sole router (`CONTEXT.md`, `STACK.md`, `DECISIONS.md`, `INVENTORY.md`, and `DESIGN.md` no longer exist).
 - Do not load the full personal context for greetings or simple read-only questions.
 - Treat harness memory as a cache. Put durable lessons in the appropriate repository or personal context file.
 - Keep answers direct. Use bullets for long material. Avoid fluff, neon UI, and unnecessary confirmation.

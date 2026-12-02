@@ -7,7 +7,7 @@ set -euo pipefail
 CONFIG_HOME="${AGENT_CONFIG_HOME:-$HOME/.config/karlo}"
 # Prefer the skills repo that shipped this script when installed via ./apply
 _SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || realpath "$0" 2>/dev/null || echo "$0")"
-_DEFAULT_SKILLS="$HOME/projects/skills"
+_DEFAULT_SKILLS="$HOME/projects/tools/skills"
 case "$_SCRIPT_PATH" in
   */scripts/karlo-sync)
     _DEFAULT_SKILLS="$(cd "$(dirname "$_SCRIPT_PATH")/.." && pwd)"
@@ -25,7 +25,7 @@ Usage: karlo-sync [pull|push|status] [--skills] [--json]
   pull     git pull --ff-only when worktree is clean (default)
   push     git push when clean and ahead of upstream
   status   print sync state
-  --skills also sync $KARLO_SKILLS_HOME (default ~/projects/skills)
+  --skills also sync $KARLO_SKILLS_HOME (default ~/projects/tools/skills)
   --json   machine-readable one-line summary on stdout (human text on stderr)
 
 Exit 0 always for pull/status (fail-open for hooks). push exits 1 on refuse.
