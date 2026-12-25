@@ -30,7 +30,7 @@ Use for a personal site, portfolio, resume, or notes.
 - Black on white. One honest system. Every region is a cell with a hard rule.
 - No gradients, shadows, blur, rounded corners, pills, or decorative icons.
 - Emphasis is inversion: a black block with white text. It is the only highlight.
-- Link color marks inline links only. A primary button may use it when asked.
+- Inline links use the link color. Nav, row, and breadcrumb links stay ink and keep an underline or chevron so they remain identifiable without color. A primary button may use the accent when asked.
 - Status is text, never color.
 - Motion off. State changes are instant.
 - A tuned dark theme when asked. Not a hard inversion.
@@ -49,7 +49,7 @@ Use for a directory, a tool, a dashboard, or an app screen.
 - Exact vendor figures. Unknowns shown as unknown, with an invite to check.
 - Lead with the catch.
 - Motion only where it shows state.
-- Every strip or row that holds a link is at least 2.75rem tall.
+- Every interactive strip or row is at least 2.75rem tall for touch (1.5rem / 24px is the WCAG AA minimum).
 
 ## Choosing
 

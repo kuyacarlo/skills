@@ -10,9 +10,9 @@ After: the heading alone. If the label was a destination, it becomes a link on t
 
 ## Install command
 
-Before: `curl -fsSL https://example.com/install | sh` under the hero buttons.
+Before: a decorative terminal line under generic buttons, with a command that does not match the product and no Copy control.
 
-After: a button, `Install on your server`. Hover and focus open a popover with the command and a Copy control. The hero itself shows no command.
+After: for a command-installed product, the real command beside the primary CTA with a Copy control. Or an `Install on your server` button that opens the command and Copy on hover and focus. Long setup stays in a popover or docs.
 
 ## Pricing slogan
 
@@ -92,9 +92,9 @@ After: the headline, subtext, and buttons rise in sequence. The product window t
 
 ## Layout shift
 
-Before: the progress bar mounts only on the active step, so the list jumps.
+Before: the progress bar mounts only on the active step, or async content loads without reserved space, so the page jumps.
 
-After: every step has a track. Only the fill moves. The animation panel height does not change between steps.
+After: reserve space for loading content. Every step has a track; only the fill moves. Showcase animation and tab panels keep one height. User-initiated expansion, like an accordion or validation message, may change height.
 
 ## Icons
 
@@ -124,7 +124,7 @@ After: the list alone. The links prove it. The row structure shows the order.
 
 Before: a card that is one big link, so its heading, paragraph, and bullets all render in link blue. The table of contents and breadcrumbs use browser-default blue.
 
-After: everything in ink. The card title underlines on hover. Only inline links in body text use the link color.
+After: everything in ink with a non-color affordance. The card title is underlined (or has a chevron) and breadcrumb links are underlined, not hover-only. Only inline links in body text use the link color.
 
 ## Lost emphasis
 

@@ -13,7 +13,7 @@
 <script src="assets/site.js"></script>
 <style>
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .ink-card:hover .ink-title { text-decoration: underline; text-underline-offset: 0.2em; }
+  .ink-card .ink-title { text-decoration: underline; text-underline-offset: 0.2em; }
 </style>
 </head>
 <body>
@@ -22,7 +22,7 @@
   <h1 class="text-5xl font-semibold">Behavior</h1>
   <p class="text-muted mt-2 max-w-[65ch]">Controls that lie, layouts that jump, and states that hide. Click everything.</p>
   <nav aria-label="On this page" class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-    <a class="prose-link" href="#shift">Layout shift</a>
+    <a class="prose-link" href="#shift">Panel jump</a>
     <a class="prose-link" href="#filter">Dead filter</a>
     <a class="prose-link" href="#copy">Copy buttons</a>
     <a class="prose-link" href="#empty">Empty controls</a>
@@ -32,8 +32,8 @@
   </nav>
 
   <section class="specimen mt-8" id="shift">
-    <h2 class="text-3xl font-semibold">Layout shift on interaction</h2>
-    <p class="fix-line">Fix: one fixed panel height. Watch the bar under each panel as you switch tabs.</p>
+    <h2 class="text-3xl font-semibold">Tab panel jump</h2>
+    <p class="fix-line">Fix: keep showcase tab panels a stable height. User-initiated expansion elsewhere may grow.</p>
     <div class="pair mt-4">
       <figure class="panel"><div class="panel-bar"><span class="verdict bad">Slop</span></div>
         <div data-slop class="stage p-5 justify-start bg-white text-slate-900" style="font-family:Inter,sans-serif">
@@ -129,7 +129,7 @@
 
   <section class="specimen" id="links">
     <h2 class="text-3xl font-semibold">Link color spilled everywhere</h2>
-    <p class="fix-line">Fix: link color on inline links only. Card titles underline on hover.</p>
+    <p class="fix-line">Fix: link color on inline links only. Ink links carry an underline or chevron so color is not the only affordance.</p>
     <div class="pair mt-4">
       <figure class="panel"><div class="panel-bar"><span class="verdict bad">Slop</span></div>
         <div data-slop class="stage p-5 justify-start bg-white" style="font-family:Inter,sans-serif">
@@ -147,7 +147,7 @@
             <p class="ink-title font-semibold">Runner setup guide</p>
             <p class="text-muted">Install the binary, then register it with a token.</p>
           </a>
-          <p class="mt-3 text-muted"><a href="#links" class="no-underline hover:underline">Docs</a> › <a href="#links" class="no-underline hover:underline">Runners</a> › Setup</p>
+          <p class="mt-3"><a href="#links" class="underline underline-offset-2">Docs</a> › <a href="#links" class="underline underline-offset-2">Runners</a> › Setup</p>
           <p class="mt-2">Tokens are created on the <a class="prose-link" href="#links">settings page</a>.</p>
         </div>
       </figure>

@@ -28,8 +28,9 @@ Honor `prefers-reduced-motion: reduce`.
 - Show the settled hero and the first chapter.
 - Leave progress tracks in the layout. Do not remove them.
 
-## No layout shift
+## Layout stability
 
-- The animation panel has one fixed height for every step.
+- Reserve space for images, fonts, and async content; CLS counts unexpected shifts.
+- Showcase panels (how-it-works animation, tabbed demo) keep one fixed height for every step so the demo does not jump.
 - Progress tracks are always in the document. Animate the fill, not the element's presence.
-- Tab panels share one height. Shorter content does not pull the page up.
+- User-initiated expansion (accordions, validation messages, filters) may change height; that is not a layout-shift bug.

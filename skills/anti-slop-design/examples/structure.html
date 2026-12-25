@@ -23,7 +23,7 @@
     <a class="prose-link" href="#cards">Icon-card grid</a>
     <a class="prose-link" href="#nested">Nested cards</a>
     <a class="prose-link" href="#steps">Numbered steps</a>
-    <a class="prose-link" href="#command">Command under CTA</a>
+    <a class="prose-link" href="#command">Decorative command</a>
     <a class="prose-link" href="#metric">Hero metric</a>
   </nav>
 
@@ -180,8 +180,8 @@
 
   <!-- Command -->
   <section class="specimen" id="command">
-    <h2 class="text-3xl font-semibold">Install command under the CTA</h2>
-    <p class="fix-line">Fix: hide it in a popover on the install button, with Copy. Hover or focus it.</p>
+    <h2 class="text-3xl font-semibold">Decorative install command</h2>
+    <p class="fix-line">Fix: when the command is the product, show the real command with a Copy control beside the CTA. Never a fake terminal prop.</p>
     <div class="pair mt-4">
       <figure class="panel"><div class="panel-bar"><span class="verdict bad">Slop</span></div>
         <div data-slop class="stage p-8 text-center bg-[#0b0b1a] text-white" style="font-family:Inter,sans-serif">
@@ -195,16 +195,12 @@
       </figure>
       <figure class="panel"><div class="panel-bar"><span class="verdict good">Fixed</span></div>
         <div class="stage p-8">
-          <div class="flex flex-wrap gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <a class="btn btn-primary" href="#command">Get started</a>
-            <span class="pop-wrap">
-              <button type="button" class="btn">Install on your server</button>
-              <span class="pop" role="tooltip">
-                <span class="block text-muted mb-2">Run on the runner host:</span>
-                <code>curl -fsSL https://example.com/install.sh | sh</code>
-                <button type="button" class="btn mt-2 w-full" data-copy="curl -fsSL https://example.com/install.sh | sh">Copy</button>
-              </span>
-            </span>
+            <div class="copy-row flex min-w-0 max-w-full items-center gap-2 rounded-md border border-line px-3 py-1">
+              <code class="mono min-w-0 overflow-x-auto whitespace-pre">curl -fsSL https://example.com/install.sh | sh</code>
+              <button type="button" class="btn shrink-0" data-copy="curl -fsSL https://example.com/install.sh | sh">Copy</button>
+            </div>
           </div>
         </div>
       </figure>

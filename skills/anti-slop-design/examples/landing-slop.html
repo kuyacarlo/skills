@@ -17,7 +17,7 @@
   :root { color-scheme: dark; }
   body { background: #07061a; color: #fff; font-family: Inter, system-ui, sans-serif; }
   .toolbar { position: fixed; z-index: 50; left: 50%; transform: translateX(-50%); bottom: calc(0.75rem + env(safe-area-inset-bottom, 0rem)); display: flex; gap: 0.375rem; align-items: center; padding: 0.375rem; border: var(--hair) solid #d6d9df; border-radius: 0.5rem; background: #fff; color: #15171c; font-family: var(--sans); box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / .35); width: max-content; max-width: calc(100vw - 2rem); flex-wrap: wrap; justify-content: center; }
-  .toolbar a, .toolbar button { min-height: 2.75rem; padding: 0 0.625rem; display: inline-flex; align-items: center; border-radius: 0.375rem; font-size: 1.5rem; font-weight: 600; text-decoration: none; color: #15171c; background: transparent; border: var(--hair) solid transparent; cursor: pointer; }
+  .toolbar a, .toolbar button { min-height: 2.75rem; padding: 0 0.625rem; display: inline-flex; align-items: center; border-radius: 0.375rem; font-size: 1rem; font-weight: 600; text-decoration: none; color: #15171c; background: transparent; border: var(--hair) solid transparent; cursor: pointer; }
   .toolbar .on { background: #15171c; color: #fff; }
   .toolbar button { border-color: #d6d9df; }
   /* Keep the page scrollable past the toolbar, which wraps to two rows on phones. */
@@ -61,7 +61,7 @@
       <span class="rounded-full border border-white/20 bg-white/5 px-7 py-3 font-semibold backdrop-blur">Watch demo ▶</span>
     </div>
     <div class="relative mx-auto mt-6 w-fit">
-      <span class="pin" tabindex="0" style="top:-0.75rem;left:-0.875rem">6<span class="tip">Install command under the CTA</span></span>
+      <span class="pin" tabindex="0" style="top:-0.75rem;left:-0.875rem">6<span class="tip">Decorative install command, no Copy</span></span>
       <p class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 font-mono text-sm text-emerald-300">$ curl -fsSL https://example.com/install.sh | sudo sh</p>
     </div>
     <div class="relative mt-3">

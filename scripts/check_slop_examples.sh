@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Regression check for the anti-slop-design examples.
-# 1. Shared clean CSS has no px.  2. impeccable: slop pages fail, the fixed landing passes.
-# 3. Browser probe (needs puppeteer): text floor, no px, no overflow, slop zones present.
+# 1. Shared clean CSS does not set font sizes in px.  2. impeccable: slop pages fail, the fixed landing passes.
+# 3. Browser probe (needs puppeteer): text floor, no overflow, slop zones present.
 # Env: PUPPETEER_MODULE (path to a puppeteer install), PUPPETEER_EXECUTABLE_PATH (Chrome).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 EX=skills/anti-slop-design/examples
 fail=0
 
-# Shared stylesheet for clean regions must be px-free.
-if grep -nE '[0-9]px' "$EX/assets/site.css"; then echo "FAIL: px in $EX/assets/site.css"; fail=1; else echo "ok   site.css has no px"; fi
+# Shared stylesheet for clean regions must size type relatively. px is fine for hairlines and fixed details.
+if grep -nE 'font-size:[[:space:]]*[0-9.]+px' "$EX/assets/site.css"; then echo "FAIL: px font-size in $EX/assets/site.css"; fail=1; else echo "ok   site.css has no px font sizes"; fi
 
 # impeccable static scan: every slop page must still fail; the fixed landing must pass.
 if command -v npx >/dev/null; then

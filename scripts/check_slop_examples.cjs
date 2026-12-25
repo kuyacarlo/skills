@@ -1,6 +1,6 @@
 // Browser checks for skills/anti-slop-design/examples.
-// Clean regions (everything outside [data-slop]) must follow the skill: no text under 1.5rem,
-// no px in inline styles or Tailwind arbitrary values, no horizontal scroll, no JS errors.
+// Clean regions (everything outside [data-slop]) must follow the skill: no text under 0.75rem,
+// no horizontal scroll, no JS errors.
 // Slop regions must exist on every page except landing-fixed.html.
 // Usage: node scripts/check_slop_examples.cjs <puppeteer module path or name>
 const http = require("http");
@@ -35,26 +35,22 @@ const server = http.createServer((req, res) => {
       const r = await page.evaluate(() => {
         const clean = (el) => !el.closest("[data-slop]");
         const label = (el) => `${el.tagName.toLowerCase()} "${(el.textContent || el.placeholder || "").trim().slice(0, 30)}"`;
-        const small = [], px = [];
+        const small = [];
         for (const el of document.body.querySelectorAll("*")) {
           if (!clean(el) || el.closest("svg, script, style")) continue;
           const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const isField = /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
-          if ((hasText || isField) && parseFloat(getComputedStyle(el).fontSize) < 23.5) small.push(`${label(el)} ${getComputedStyle(el).fontSize}`);
-          const style = el.getAttribute("style") || "";
-          const cls = typeof el.className === "string" ? el.className : "";
-          if (/\dpx/.test(style) || /\dpx\]/.test(cls)) px.push(label(el));
+          if ((hasText || isField) && parseFloat(getComputedStyle(el).fontSize) < 11.5) small.push(`${label(el)} ${getComputedStyle(el).fontSize}`);
         }
         return {
           overflow: document.documentElement.scrollWidth - innerWidth,
           slopZones: document.querySelectorAll("[data-slop]").length,
-          small, px,
+          small,
         };
       });
       const problems = [];
       if (r.overflow > 0) problems.push(`horizontal overflow ${r.overflow}px`);
       if (r.small.length) problems.push(`${r.small.length} small text: ${r.small.slice(0, 4).join("; ")}`);
-      if (r.px.length) problems.push(`${r.px.length} px values: ${r.px.slice(0, 4).join("; ")}`);
       if (name === "landing-fixed" ? r.slopZones > 0 : r.slopZones === 0) problems.push(`slop zones: ${r.slopZones}`);
       if (errors.length) problems.push(`JS errors: ${errors.join("; ")}`);
       console.log(`${problems.length ? "FAIL" : "ok  "} ${width} ${name}${problems.length ? "\n     " + problems.join("\n     ") : ""}`);

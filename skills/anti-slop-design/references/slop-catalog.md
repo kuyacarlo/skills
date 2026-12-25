@@ -31,7 +31,7 @@ Adapted from the [impeccable slop catalog](https://impeccable.style/slop). Slop 
 | Label above a heading | Remove it, or fold it into the heading |
 | Badge above the hero headline | Remove it, or move the information into the headline or body |
 | Icon tile stacked above a heading | Icon beside the heading, no container |
-| Tiny interface text | Nothing under 1.5rem |
+| Tiny interface text | Nothing under 0.75rem; body at least 1rem |
 | One word alone on the last line | `text-wrap: pretty`, or adjust the measure |
 | Heading with a stub last line | `text-wrap: balance` |
 | Flat type hierarchy | Vary size, weight, and spacing |
@@ -52,6 +52,7 @@ Adapted from the [impeccable slop catalog](https://impeccable.style/slop). Slop 
 | Dark mode with glowing accents | Keep dark, drop the glow |
 | Gradient text | One solid color; size or weight for emphasis |
 | Grey text on a colored ground | A darker tint or light text; check contrast on the real ground |
+| Links indistinguishable from body text | Keep ink links and add an underline or chevron so color is not the only affordance |
 | Default cream or beige palette | Only when it is the brand |
 
 ## Layout and space
@@ -64,12 +65,13 @@ Adapted from the [impeccable slop catalog](https://impeccable.style/slop). Slop 
 | Unbalanced opening columns | Rebalance, or move the long part below both |
 | Heading closer to the previous section | More space above a heading than below |
 | Hero metric layout | Lead with a metric only when it explains the product |
-| Identical card grids | Group related ideas, vary the layout to the content |
+| Identical icon-card grids | AI slop tell: interchangeable cards with tinted icons. Show the real product or vary layout to the content |
 | Monotonous spacing | Close within groups, wider between them |
 | Nested cards | Flatten with spacing, type, and dividers |
 | Lines too long | About 65–75 characters |
 | Content overflowing its container | Wrap, shrink, or use a scroll region |
 | Clipped menus and popovers | Allow overflow, or render outside the clip |
+| Hidden popover still taking space | Use `display: none`, `[hidden]`, or the top layer; `visibility: hidden` keeps layout space |
 
 ## Motion
 
@@ -111,6 +113,6 @@ Adapted from the [impeccable slop catalog](https://impeccable.style/slop). Slop 
 | Low-contrast text | WCAG AA: 4.5:1 regular, 3:1 large |
 | Skipped heading level | Levels match the page structure |
 | Tight line height | Start near 1.5× |
-| Tiny body text | Nothing under 1.5rem |
-| Sizes set in `px` | `rem`, `em`, `ch`, `%`, or viewport units |
+| Tiny body text | Body at least 1rem |
+| Type or layout locked to `px` | `rem`, `em`, `ch`, `%`, or viewport units for type and layout; `px` is fine for borders and shadows |
 | Wide tracking on body text | Default tracking; wide only on short labels |
