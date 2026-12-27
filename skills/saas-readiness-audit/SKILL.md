@@ -2,7 +2,7 @@
 name: saas-readiness-audit
 author: kaoru
 version: "1.0.0"
-description: "Spec-driven, evidence-backed launch-readiness audit for SaaS apps: compiled check registry, phased permissions, traced runs, eval fixtures, and a strict memory write policy. Use when asked if a SaaS app is ready to launch, or to audit legal, auth, billing, secrets, and ops gaps."
+description: "Evidence-backed SaaS launch-readiness audit."
 ---
 
 # SaaS Readiness Audit

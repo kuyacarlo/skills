@@ -85,30 +85,6 @@ if [ ${#skills[@]} -eq 0 ]; then
   exit 0
 fi
 
-# Known retired aliases / old folder names — purge from targets safely
-STALE_ALIASES=(
-  code-yagni
-  developer-context-profile
-  hackathon-idea-generator
-  idea-consultant
-  momentum-engine
-  spec-builder
-  speckit
-  speckit-analyze
-  speckit-checklist
-  speckit-clarify
-  speckit-constitution
-  speckit-implement
-  speckit-plan
-  speckit-specify
-  speckit-tasks
-  speckit-taskstoissues
-  thinking-partner
-  token-compressor
-  mail-organizer
-  git_signed_commit
-)
-
 if [ "$AUTO_YES" -eq 0 ]; then
   while true; do
     clear 2>/dev/null || true
@@ -252,6 +228,19 @@ def install_hermes():
     print(f"✓ Installed {len(installed)} copied skills → {hermes}")
 
 
+def sync_skill_dir(folder):
+    if folder.is_symlink():
+        print(f"  preserve symlinked skills root: {folder}")
+        return False
+    folder.mkdir(parents=True, exist_ok=True)
+    for entry in folder.iterdir():
+        if owned_link(entry) and entry.name not in selected:
+            entry.unlink()
+    for name in sorted(selected):
+        safe_link(skills[name], folder / name)
+    return True
+
+
 if hermes_only:
     install_hermes()
 else:
@@ -264,16 +253,8 @@ else:
     for harness, target in locations.items():
         if harness != "agents" and not target.is_dir():
             continue
-        folder = target / "skills"
-        if folder.is_symlink():
-            print(f"  preserve symlinked skills root: {folder}")
+        if not sync_skill_dir(target / "skills"):
             continue
-        folder.mkdir(parents=True, exist_ok=True)
-        for entry in folder.iterdir():
-            if owned_link(entry) and entry.name not in selected:
-                entry.unlink()
-        for name in sorted(selected):
-            safe_link(skills[name], folder / name)
         if harness != "claude":
             for filename in ("AGENTS.md", "harness-context.md"):
                 if (repo / filename).is_file():
@@ -287,6 +268,12 @@ else:
             destination = target.parent / "GEMINI.md" if harness == "gemini" else target / "GEMINI.md"
             safe_link(repo / "GEMINI.md", destination)
         print(f"✓ Installed skills → {target}")
+    gemini_home = home / ".gemini"
+    if gemini_home.is_dir():
+        sync_skill_dir(gemini_home / "skills")
+        if (repo / "GEMINI.md").is_file():
+            safe_link(repo / "GEMINI.md", gemini_home / "GEMINI.md")
+        print(f"✓ Installed skills → {gemini_home / 'skills'}")
 PY
 
 echo "Deploy complete."

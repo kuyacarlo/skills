@@ -2,7 +2,7 @@
 name: agent-fleet
 author: kaoru
 version: "1.1.0"
-description: "Use for parallel agents and worktrees: reconcile claims with Git, track queues, verify pushed work, spot stale branches, and choose file coordination or Orca orchestration."
+description: "Parallel agents/worktrees: claims, queues, Git reconciliation."
 ---
 
 # Agent Fleet Coordination
@@ -21,7 +21,7 @@ The orchestrator does not code; it reconciles and reports evidence.
 - **Loop Engineering:** Bounded worker loops with deterministic convergence. Every worker owns one branch and one issue, delivering a PR with verifiable proofs.
 - **Context Engineering:** Shared state lives in sibling `.coordination/` directories, claim ledgers, and handoffs — not bloated into agent session histories.
 - **Prompt Engineering:** Concise, unambiguous delegation instructions specifying owned path globs, constraints, and exact completion criteria.
-- **Harness Engineering:** Worktree isolation, tmux session management, and cross-tool bridges (agy, Cursor, Hermes, OpenCode).
+- **Harness Engineering:** Worktree isolation, tmux session management, and native subagent delegation (agy, Cursor, OpenCode).
 
 ## The core rule
 

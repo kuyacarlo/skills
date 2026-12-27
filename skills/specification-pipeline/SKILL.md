@@ -2,7 +2,7 @@
 name: specification-pipeline
 author: kaoru
 version: "1.0.0"
-description: "Use to turn requirements into SPEC.md contracts, plans, checklists, tasks, implementation steps, and drift audits."
+description: "Requirements to SPEC, plans, tasks, drift audits."
 ---
 
 # Specification Pipeline

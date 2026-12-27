@@ -2,13 +2,7 @@
 name: ui-design
 author: kaoru
 version: "1.0.0"
-description: >-
-  How to run UI work with this user: grill a live interface, offer visual
-  directions, redesign an app shell, and prove the result. Use for "grill the
-  UI", "redesign", "the design is ass", "looks like a sitemap", "feels off",
-  "make it touch friendly", landing pages, demo modes, and UI review feedback
-  pasted from a browser tool. Loads the user's design rules from personal
-  context; defers visual craft to `impeccable`.
+description: "Grill, redesign, prove UI with this user."
 ---
 
 # UI design
@@ -58,12 +52,13 @@ Use these unless the product brief says otherwise:
 
 - **Operate mode.** The signed-in app opens on the task, never on marketing.
   The public landing page is a separate route.
-- **No persistent top bar by default.** The page title and the account control
-  share one touch-sized row.
+- **No persistent top bar on app shells by default.** The page title and the
+  account control share one touch-sized row. (Public/marketing sites keep a
+  shared site header per `anti-slop-design`.)
 - **Account control:** show the name, with the email below it. Clicking it
   opens a dropdown with Sign out. Never a bare kebab or a monogram.
-- **Touch first:** controls at least 44 px, comfortable tap spacing, and a
-  phone tab bar or bottom action bar for step flows.
+- **Touch first:** controls at least `2.75rem` (`44px`), comfortable tap
+  spacing, and a phone tab bar or bottom action bar for step flows.
 - **Peer actions sit side by side.** Primary tasks go three in a row on desktop,
   and pairs like Import | Export go left | right. Stack them on phones.
 - **Lists:** put search above the table. Pick sensible filters by default
@@ -114,11 +109,16 @@ Before you say a UI change is done:
 - [ ] Screenshot desktop (1440) and phone (390). Check that nothing scrolls
       sideways and that the layout reflows at 320 px.
 - [ ] axe WCAG 2.1 AA has no violations at both sizes.
-- [ ] Check the screens against the personal design rules (no gradients, no
-      card in a card, no icon-only or letter-only tiles).
+- [ ] Check the screens against the personal design rules and the
+      `anti-slop-design` pre-ship checklist (no eyebrows, no slogans, no
+      gradients, no card in a card, no icon-only or letter-only tiles).
 - [ ] Run the project's done gate (for example `check && build && test:e2e`).
 - [ ] Mobile runtime proof per `engineering-rulebook` → "Responsive UI needs
       runtime proof".
 
 Report what you saw, with the screenshots or detector output. Do not report
-what you expect the screen to show.
+what you expect the screen to show. If this harness cannot run a live browser
+(for example headless OpenCode or Devin without browser access), never claim
+visual proof — list `live render / 1440+390 screenshots / axe` under
+`Not verified` in the DONE report and hand visual proof to a browser-capable
+seat.

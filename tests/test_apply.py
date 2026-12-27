@@ -96,6 +96,15 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(manifest, [])
         self.assertFalse(self.home.joinpath(".hermes/skills").exists())
 
+    def test_gemini_skills_root_and_foreign_preservation(self):
+        gemini_skills = self.home / ".gemini" / "skills"
+        gemini_skills.mkdir(parents=True)
+        (gemini_skills / "foreign-link").symlink_to("/missing/foreign")
+        self.run_apply()
+        self.assertTrue((gemini_skills / "sample" / "SKILL.md").is_file())
+        self.assertTrue((self.home / ".gemini" / "GEMINI.md").is_symlink())
+        self.assertEqual(os.readlink(gemini_skills / "foreign-link"), "/missing/foreign")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 name: idea-generator
 author: kaoru
 version: "1.0.0"
-description: "Use to generate and evaluate ideas, compare alternatives, and make Go/No-Go/Pivot decisions. Does not run an end-to-end product factory."
+description: "Generate/compare/evaluate ideas: GO/NO-GO/PIVOT."
 ---
 
 # Idea Workshop

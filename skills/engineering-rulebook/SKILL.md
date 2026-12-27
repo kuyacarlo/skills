@@ -2,7 +2,7 @@
 name: engineering-rulebook
 author: kaoru
 version: "1.0.0"
-description: "Use for engineering safety, branch closeout, YAGNI, proof, CI failures, live operations, cost controls, or durable lessons."
+description: "Engineering safety, proof, CI, live ops, lessons."
 ---
 
 # Engineering Rulebook

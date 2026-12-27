@@ -1,9 +1,6 @@
 ---
 name: feature-plan
-description: >-
-  Turn a non-trivial feature request into a scoped project plan, branch, and
-  durable handoff using the repository's own conventions. Use when starting
-  implementation, creating a feature handoff, or continuing a planned workstream.
+description: "Scoped feature plans and handoffs."
 ---
 
 # Feature plan
