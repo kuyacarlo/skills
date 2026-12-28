@@ -107,6 +107,7 @@ Apply the four core AI engineering disciplines across every system design, agent
 | Capture a durable engineering lesson | [Durable lessons](references/durable-lessons.md) |
 | Start, close, or audit a branch; prepare an agent handoff | [Branch lifecycle](references/branch-lifecycle.md) |
 | Review for YAGNI, dead code, or over-engineering | [Code simplification](references/simplification.md) |
+| Decide whether a PR is safe to merge | [PR merge gate](references/pr-merge.md) |
 
 ## Repository change hygiene
 
